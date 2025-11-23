@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>X/Twitter Style Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="authPage">
+        <div class="auth-container">
+            <div class="auth-left">
+                <img width="150" src="https://upload.wikimedia.org/wikipedia/commons/7/7a/Bluesky_Logo.svg" alt="">
+                <h1>Create Account</h1>
+                <p>We're so excited to have you join us!</p>
+            </div>
+
+            <div class="auth-right">
+                <div id="loginBox">
+                    <p class="step">Step 1 of 2</p>
+                    <h2>Log in to your account</h2>
+                    <p style="color: #71767b; font-size: 0.9em; margin-bottom: 25px;">Enter your credentials below.</p>
+
+                    <label for="loginEmail">Email</label>
+                    <div class="auth-field">
+                        <input type="email" id="loginEmail" placeholder="Enter your email address">
+                    </div>
+
+                    <label for="loginPass">Password</label>
+                    <div class="auth-field">
+                        <input type="password" id="loginPass" placeholder="Choose your password">
+                    </div>
+
+                    <div class="form-actions" style="justify-content: flex-end;">
+                        <button id="btnLogin" class="blue-btn">Next</button>
+                    </div>
+
+                    <p style="text-align: center; color: #71767b; font-size: 0.8em; margin-top: 25px;">Don't have an
+                        account? <a id="linkSignup" style="color: #1d9bf0; cursor: pointer;">Sign Up</a></p>
+                </div>
+
+                <div id="signupBox" class="hidden">
+                    <p class="step">Step 2 of 2</p>
+                    <h2>Your account</h2>
+                    <p style="color: #71767b; font-size: 0.9em; margin-bottom: 25px;">You are creating an account on
+                        Mini X Clone.</p>
+
+                    <label for="signupName">Name</label>
+                    <div class="auth-field">
+                        <input type="text" id="signupName" placeholder="Enter your full name">
+                    </div>
+
+                    <label for="signupEmail">Email</label>
+                    <div class="auth-field">
+                        <input type="email" id="signupEmail" placeholder="Enter your email address">
+                    </div>
+
+                    <label for="signupPass">Password</label>
+                    <div class="auth-field">
+                        <input type="password" id="signupPass" placeholder="Choose your password">
+                    </div>
+
+                    <div class="form-actions">
+                        <button id="btnBack" style="background: none;">Back</button>
+                        <button id="btnSignup" class="blue-btn">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="leftSidebar" style="margin-left: 20px;">
+        <p class="logo"><img style="margin-left: 0px;" width="90" src="https://upload.wikimedia.org/wikipedia/commons/7/7a/Bluesky_Logo.svg" alt=""><br><i>Butterify</i></p>
+
+
+
+
+        <p style="color:white;" id="loggedOutText"><i class="fa-solid fa-house"></i> Feed</p>
+        <p style="color:white;" id="loggedOutText"><i class="fa-solid fa-globe"></i> Explore</p>
+        <p style="color:white;" id="loggedOutText"> <i class="fa-solid fa-message"></i> Message</p>
+        <p style="color:white;" id="loggedOutText"> <i class="fa-solid fa-sun"></i> Settings</p>
+
+        <button id="signInBtn" class="ghost-btn"
+            style="background: none; display: none; border: 1px solid #71767b;">Signin</button>
+    </div>
+    <div class="app-container logged-out">
+
+        <div id="leftSidebar">
+
+            <p class="logo">𝕏</p>
+            <p>Join the conversation</p>
+            <button id="createAccountBtn" class="blue-btn">Create account</button>
+            <button id="signInBtn" class="ghost-btn"
+                style="background: none; border: 1px solid #71767b;">Signin</button>
+        </div>
+
+        <div class="mainFeedArea" id="mainFeedArea">
+            <div class="topbar">
+                <div id="current_user_avatar" class="post-avatar" style="margin-right:15px; display:none;">
+                    <img id="current_user_img" src="" alt="User Avatar" style="width:32px; height:32px;" />
+                </div>
+                <h1 id="userTitle" style="color:white; font-size:1.1em; font-weight:900; flex-grow:1;">Home</h1>
+                <button id="logoutBtnTop">Logout</button>
+            </div>
+
+            <div id="createPost">
+                <div style="display: flex; gap: 10px; width: 100%;">
+                    <div id="create_post_avatar" class="post-avatar">
+                        <img id="create_post_img" src="" alt="User Avatar" />
+                    </div>
+                    <div style="flex-grow: 1;">
+                        <textarea id="postText" placeholder="What is happening?!"></textarea>
+                        <input type="url" id="postImage" placeholder="Image URL (optional)">
+                    </div>
+                </div>
+                <button id="btnCreatePost">Post</button>
+            </div>
+
+            <div id="postFeed"></div>
+        </div>
+
+        <div class="rightside" id="sidebar">
+            <div id="controls">
+                <input type="text" id="searchInput" placeholder="Search posts...">
+                <select id="sortSelect">
+                    <option value="latest">Latest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="mostLiked">Most Liked</option>
+                </select>
+
+            </div>
+
+            <div class="trending-box">
+                <h3>Trends for you</h3>
+                <div class="trending-item">Trending in India<br><b>#ViratKohli</b></div>
+                <div class="trending-item">Sports<br><b>Manchester United</b></div>
+                <div class="trending-item">Politics<br><b>Zohran Mamdani</b></div>
+                <div class="trending-item">Gaming<br><b>Nuggets vs Rockets</b></div>
+            </div>
+
+            <div class="footer-links">
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Cookie Policy</a>
+                <a href="#">More...</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>
